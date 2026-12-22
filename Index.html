@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamZa - Live & Videos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;padding-bottom:80px}
+header{position:sticky;top:0;background:#0a0a0a;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:10;border-bottom:1px solid #222}
+.logo{font-size:24px;font-weight:900} .logo span{color:#00e676}
+.live-btn{background:#ff1744;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.tabs{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
+.tab{padding:8px 16px;background:#1c1c1c;border-radius:20px;white-space:nowrap;cursor:pointer}
+.tab.active{background:#00e676;color:#000;font-weight:700}
+.search{margin:0 16px 12px;background:#1c1c1c;padding:11px 14px;border-radius:12px}
+.search input{background:none;border:none;color:#fff;width:100%;outline:none;font-size:15px}
+.card{margin:0 16px 16px;background:#161616;border-radius:16px;overflow:hidden}
+.card video{width:100%;aspect-ratio:9/12;object-fit:cover;background:#000}
+.card-info{padding:12px}
+.row{display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#00e676;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
+.follow{margin-left:auto;background:#fff;color:#000;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;border:none}
+.actions{display:flex;gap:18px;margin-top:12px;font-size:15px}
+.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.live-card{background:#161616;border-radius:14px;overflow:hidden;position:relative}
+.live-card img{width:100%;height:180px;object-fit:cover}
+.live-badge{position:absolute;top:8px;left:8px;background:#ff1744;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:900}
+.viewers{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:10px;font-size:12px}
+.earn-box{margin:16px;background:linear-gradient(135deg,#00e676,#00b0ff);color:#000;padding:18px;border-radius:16px}
+.earn-box h2{font-size:28px} .stat{display:flex;justify-content:space-between;background:#161616;margin:10px 16px;padding:14px;border-radius:12px}
+.btn{width:calc(100% - 32px);margin:10px 16px;background:#00e676;color:#000;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:16px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #222}
+.bottom div{text-align:center;font-size:12px;cursor:pointer} .bottom div.active{color:#00e676}
+.hidden{display:none}
+input,select{width:100%;padding:12px;margin:8px 0;background:#1c1c1c;border:none;border-radius:10px;color:#fff}
+.chat{margin:16px;background:#161616;border-radius:14px;padding:12px;height:180px;overflow:hidden}
+#loginScreen{position:fixed;inset:0;background:#0a0a0a;z-index:100;padding:24px;display:flex;flex-direction:column;justify-content:center}
+</style>
+</head>
+<body>
+<div id="loginScreen">
+<div style="font-size:40px;font-weight:900;text-align:center">Stream<span style="color:#00e676">Za</span></div>
+<p style="text-align:center;color:#aaa;margin:10px 0 20px">Like Kick, but for Mzansi 🔥</p>
+<input id="username" placeholder="@ Your username">
+<input placeholder="Your name">
+<input type="password" placeholder="Create password">
+<button class="btn" style="margin:10px 0" onclick="login()">Create Account / Login ✅</button>
+<p style="text-align:center;color:#777;font-size:13px">Saves on this phone.</p>
+</div>
+
+<header><div class="logo">Stream<span>Za</span></div><div class="live-btn">● GO LIVE</div></header>
+<div style="padding:0 16px 6px">Welcome, <b id="welcomeName">@user</b> <span onclick="logout()" style="color:#ff5252;font-size:12px">Logout</span></div>
+<div class="tabs">
+<div class="tab active" onclick="show('home',this)">For You</div>
+<div class="tab" onclick="show('live',this)">🔴 Live</div>
+<div class="tab" onclick="show('earn',this)">💰 Earn</div>
+<div class="tab" onclick="show('upload',this)">⬆️ Upload</div>
+<div class="tab" onclick="show('profile',this)">👤 Profile</div>
+</div>
+<div class="search"><input placeholder="🔍 Search creators, games, music..."></div>
+
+<div id="home">
+<div class="card"><video controls poster="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600"><source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video><div class="card-info"><div class="row"><div class="avatar">T</div><div><b>Thabo_Mzansi</b><br><small>🎮 Gaming • 12.4K followers</small></div><button class="follow" onclick="this.innerText='Following ✓'">Follow</button></div><p style="margin-top:10px">POV: You finally win in Joburg traffic 😂🔥 #fyp #mzansi</p><div class="actions"><span onclick="like(this)">❤️ 2.3K</span><span>💬 412</span><span>↗️ Share</span><span>🎁 Gift</span></div></div></div>
+<div class="card"><video controls poster="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600"><source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"></video><div class="card-info"><div class="row"><div class="avatar" style="background:#ff4081">A</div><div><b>Amahle_Sings</b><br><small>🎤 Music • 8.9K followers</small></div><button class="follow" onclick="this.innerText='Following ✓'">Follow</button></div><p style="margin-top:10px">New amapiano cover! Rate it 1-10 🎹</p><div class="actions"><span onclick="like(this)">❤️ 5.1K</span><span>💬 890</span><span>↗️ Share</span><span>🎁 Gift</span></div></div></div>
+<div class="card"><video controls poster="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600"><source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"></video><div class="card-info"><div class="row"><div class="avatar" style="background:#ff9800">K</div><div><b>KasiFoodie</b><br><small>🍔 Food • 21K followers</small></div><button class="follow" onclick="this.innerText='Following ✓'">Follow</button></div><p style="margin-top:10px">Best kota in Soweto? I found it! 🔥</p><div class="actions"><span onclick="like(this)">❤️ 9.2K</span><span>💬 1.2K</span><span>↗️ Share</span><span>🎁 Gift</span></div></div></div>
+</div>
+
+<div id="live" class="hidden">
+<div class="live-grid">
+<div class="live-card"><span class="live-badge">● LIVE</span><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600"><div class="viewers">👁 4.2K</div><div style="padding:10px"><b>DJ Maphorisa Vibes</b><br><small>🎧 Amapiano Live</small></div></div>
+<div class="live-card"><span class="live-badge">● LIVE</span><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600"><div class="viewers">👁 1.8K</div><div style="padding:10px"><b>FIFA 26 Tournament</b><br><small>🎮 Gaming</small></div></div>
+<div class="live-card"><span class="live-badge">● LIVE</span><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600"><div class="viewers">👁 932</div><div style="padding:10px"><b>Kasi Cooking</b><br><small>🍲 Food</small></div></div>
+<div class="live-card"><span class="live-badge">● LIVE</span><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600"><div class="viewers">👁 654</div><div style="padding:10px"><b>Just Chatting PE</b><br><small>💬 Talk Show</small></div></div>
+</div>
+<div class="chat" id="chatBox"><b>Live Chat</b><br><br>🔥 thabo: this is fire!!<br>❤️ amahle: love this stream<br>🎁 Sipho sent R20 gift!<br>😂 lerato: lollll<br>👑 New follower: Zanele joined</div>
+<input id="chatInput" placeholder="Say something..." onkeydown="if(event.key==='Enter')sendChat()">
+<button class="btn" onclick="sendChat()">Send Chat 💬</button>
+<button class="btn" style="background:#ff1744;color:#fff" onclick="alert('Gift sent! Creator earns R10 🎁')">Send Gift 🎁 R10</button>
+</div>
+
+<div id="earn" class="hidden">
+<div class="earn-box"><small>YOUR BALANCE</small><h2>R 1,240.50</h2><p>🔥 12,400 views this week • 340 gifts</p></div>
+<div class="stat"><span>👁 Views</span><b>R 620</b></div>
+<div class="stat"><span>🎁 Gifts</span><b>R 480</b></div>
+<div class="stat"><span>👥 New Followers</span><b>+1,240</b></div>
+<div class="stat"><span>💎 Subscribers</span><b>89 • R 140</b></div>
+<button class="btn" onclick="alert('Payout request sent! Money in 2-3 days via Capitec / FNB')">Withdraw Money 💸</button>
+<p style="text-align:center;padding:0 16px;color:#aaa">Creators earn: R0.05 per view + 70% of gifts + Subs R20/month. Like Kick but for Mzansi.</p>
+</div>
+
+<div id="upload" class="hidden" style="padding:0 16px">
+<h3>Upload Video / Go Live</h3>
+<input placeholder="Video Title - e.g. My first vlog">
+<select><option>Gaming 🎮</option><option>Music 🎤</option><option>Food 🍔</option><option>Comedy 😂</option><option>Talk Show 💬</option><option>Sport ⚽</option></select>
+<input type="file" accept="video/*">
+<button class="btn" onclick="alert('Video uploaded! It will appear on For You ✅')">Upload Video ✅</button>
+<button class="btn" style="background:#ff1744;color:#fff" onclick="alert('You are LIVE now! Share your link 🔴')">Start Live Stream 🔴</button>
+</div>
+
+<div id="profile" class="hidden" style="text-align:center;padding:20px">
+<div style="width:90px;height:90px;border-radius:50%;background:#00e676;color:#000;font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-weight:900" id="profileAvatar">U</div>
+<h2 id="profileName">@user</h2><p style="color:#aaa">Port Elizabeth • Creator</p>
+<p style="margin-top:10px">👥 0 Followers • 0 Following • ❤️ 0 Likes</p>
+<button class="btn" onclick="alert('Profile link copied! Share it')">Share My Profile 🔗</button>
+</div>
+
+<div class="bottom">
+<div class="active" onclick="show('home',this)">🏠<br>Home</div>
+<div onclick="show('live',this)">🔴<br>Live</div>
+<div onclick="show('upload',this)">➕<br>Upload</div>
+<div onclick="show('earn',this)">💰<br>Earn</div>
+<div onclick="show('profile',this)">👤<br>Profile</div>
+</div>
+<script>
+let saved=localStorage.getItem('streamza_user');
+if(saved){document.getElementById('loginScreen').style.display='none';setUser(saved)}
+function login(){let u=document.getElementById('username').value||'user';if(!u.startsWith('@'))u='@'+u;localStorage.setItem('streamza_user',u);document.getElementById('loginScreen').style.display='none';setUser(u);alert('Welcome '+u+' ✅')}
+function setUser(u){document.getElementById('welcomeName').innerText=u;document.getElementById('profileName').innerText=u;document.getElementById('profileAvatar').innerText=u.charAt(1).toUpperCase()}
+function logout(){localStorage.removeItem('streamza_user');location.reload()}
+function show(id,el){['home','live','earn','upload','profile'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(el&&el.classList.contains('tab'))el.classList.add('active')}
+function like(el){let n=parseInt(el.innerText.replace(/[^0-9]/g,''))||0;el.innerText='❤️ '+(n+1)}
+function sendChat(){let i=document.getElementById('chatInput');if(!i.value)return;document.getElementById('chatBox').innerHTML+='<br>🧑 You: '+i.value;i.value=''}
+</script>
+</body>
+</html>
